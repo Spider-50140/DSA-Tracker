@@ -3,6 +3,10 @@ import { Shield, Upload, Database, AlertTriangle, FileJson, Check } from 'lucide
 import { importJson } from '../services/adminService';
 import { toast } from 'react-toastify';
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api/v1';
+const API_DOCS_URL = API_BASE_URL.replace(/\/api\/v1\/?$/, '/api-docs');
+
 const AdminPage = () => {
   const [jsonText, setJsonText] = useState('');
   const [isImporting, setIsImporting] = useState(false);
@@ -164,7 +168,12 @@ const AdminPage = () => {
              <p className="text-sm text-textMuted mb-4">
                 CRUD operations for specific topics and problems are available via the REST API endpoints. A dedicated UI for single operations is scheduled for Phase 2.1.
              </p>
-             <a href="http://localhost:5001/api-docs" target="_blank" className="text-sm text-primary hover:underline flex items-center gap-1">
+             <a
+                href={API_DOCS_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="text-sm text-primary hover:underline flex items-center gap-1"
+             >
                 View Swagger Docs <FileJson size={14} />
              </a>
           </div>
